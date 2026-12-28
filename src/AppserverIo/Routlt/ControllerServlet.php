@@ -378,7 +378,7 @@ class ControllerServlet extends HttpServlet implements ControllerInterface
         }
 
         // if the result is descriptor aware
-        if ($resultInstance instanceof DescriptorAware && $objectDescriptor instanceof ResultDescriptorInterface) {
+        if ($resultInstance instanceof DescriptorAware && isset($objectDescriptor) && $objectDescriptor instanceof ResultDescriptorInterface) {
             $resultInstance->setDescriptor($objectDescriptor);
         }
 
@@ -573,7 +573,7 @@ class ControllerServlet extends HttpServlet implements ControllerInterface
         } catch (DispatchException $de) {
             // results in a 4xx error
             throw new ServletException($de->__toString(), $de->getCode(), $de);
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // results in a 500 error page
             throw new ServletException($e->__toString(), 500, $e);
         }

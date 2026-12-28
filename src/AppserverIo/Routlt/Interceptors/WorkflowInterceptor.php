@@ -68,7 +68,7 @@ class WorkflowInterceptor extends AbstractInterceptor
                 }
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // if not add an error message
             $this->getServletRequest()->setAttribute('error.messages', array('critical' => $e->getMessage()));
             // action invocation has failed

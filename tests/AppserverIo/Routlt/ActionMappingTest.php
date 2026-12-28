@@ -29,7 +29,7 @@ namespace AppserverIo\Routlt;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class ActionMappingTest extends \PHPUnit_Framework_TestCase
+class ActionMappingTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ActionMappingTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->actionMapping = new ActionMapping();
     }

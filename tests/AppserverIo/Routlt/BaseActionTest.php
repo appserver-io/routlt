@@ -29,7 +29,7 @@ namespace AppserverIo\Routlt;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class BaseActionTest extends \PHPUnit_Framework_TestCase
+class BaseActionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class BaseActionTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->action = $this->getMockForAbstractClass('AppserverIo\Routlt\BaseAction');
     }
@@ -56,8 +56,8 @@ class BaseActionTest extends \PHPUnit_Framework_TestCase
      */
     public function testPreDispatch()
     {
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
         $this->assertNull($this->action->preDispatch($servletRequest, $servletResponse));
     }
 
@@ -68,8 +68,8 @@ class BaseActionTest extends \PHPUnit_Framework_TestCase
      */
     public function testPostDispatch()
     {
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
         $this->assertNull($this->action->postDispatch($servletRequest, $servletResponse));
     }
 
@@ -83,7 +83,7 @@ class BaseActionTest extends \PHPUnit_Framework_TestCase
 
         // initialize the action
         $action = $this->getMockBuilder('AppserverIo\Routlt\BaseAction')
-            ->setMethods(array('getServletContext'))
+            ->onlyMethods(array('getServletContext'))
             ->getMockForAbstractClass();
 
         // add a value to the context
@@ -125,7 +125,7 @@ class BaseActionTest extends \PHPUnit_Framework_TestCase
 
         // create a mock result
         $mockResult = $this->getMockBuilder($interface = 'AppserverIo\Routlt\Results\ResultInterface')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // mock the method

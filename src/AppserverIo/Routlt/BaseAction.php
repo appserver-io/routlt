@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Routlt;
 
-use AppserverIo\Lang\Object;
+use AppserverIo\Lang\Objct;
 use AppserverIo\Routlt\Results\ResultInterface;
 use AppserverIo\Routlt\Util\ValidationAware;
 use AppserverIo\Routlt\Util\DescriptorAware;
@@ -39,7 +39,7 @@ use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-abstract class BaseAction extends Object implements ActionInterface, ValidationAware, ServletContextAware, DescriptorAware
+abstract class BaseAction extends Objct implements ActionInterface, ValidationAware, ServletContextAware, DescriptorAware
 {
 
     /**

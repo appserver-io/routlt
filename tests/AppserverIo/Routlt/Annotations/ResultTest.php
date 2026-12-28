@@ -29,7 +29,7 @@ namespace AppserverIo\Routlt\Annotations;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class ResultTest extends \PHPUnit_Framework_TestCase
+class ResultTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ResultTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->annotation = new Result(array('name' => 'success', 'type' => 'AppserverIo\Routlt\Results\JsonResult', 'result' => '/phtml/my_template.phtml'));
     }

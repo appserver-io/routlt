@@ -29,7 +29,7 @@ namespace AppserverIo\Routlt\Description;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class ResultConfigurationDescriptorTest extends \PHPUnit_Framework_TestCase
+class ResultConfigurationDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class ResultConfigurationDescriptorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
 
         // initialize the descriptor
@@ -65,7 +65,7 @@ class ResultConfigurationDescriptorTest extends \PHPUnit_Framework_TestCase
 
         // create a mock annotation
         $mockAnnotation = $this->getMockBuilder('AppserverIo\Routlt\Annotations\Result')
-            ->setMethods(array('getName', 'getType', 'getResult'))
+            ->onlyMethods(array('getName', 'getType', 'getResult'))
             ->disableOriginalConstructor()
             ->getMock();
 
@@ -107,7 +107,7 @@ class ResultConfigurationDescriptorTest extends \PHPUnit_Framework_TestCase
 
         // create a mock annotation
         $mockAnnotation = $this->getMockBuilder('AppserverIo\Routlt\Annotations\Result')
-            ->setMethods(array('getName', 'getType', 'getResult'))
+            ->onlyMethods(array('getName', 'getType', 'getResult'))
             ->disableOriginalConstructor()
             ->getMock();
 
@@ -145,11 +145,10 @@ class ResultConfigurationDescriptorTest extends \PHPUnit_Framework_TestCase
      * method name throws an Exception.
      *
      * @return void
-     * @expectedException AppserverIo\Routlt\Description\DescriptorException
      */
     public function testMergeWithNotMatchingDescriptor()
     {
-
+        $this->expectException(\AppserverIo\Routlt\Description\DescriptorException::class);
         // create a mock annotation
         $mockAnnotation = $this->getMockBuilder('AppserverIo\Routlt\Annotations\Result')
             ->disableOriginalConstructor()

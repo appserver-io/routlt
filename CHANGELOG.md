@@ -1,3 +1,16 @@
+# Version 3.0.0
+
+## Bugfixes
+
+* Fix the format strings of the exceptions thrown when descriptors are merged
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Use Objct instead of Object of appserver-io/lang, the name is reserved
+* Handle \Throwable instead of \Exception only
+* Switch unit tests to PHPUnit 10.5
+
 # Version 2.4.4
 
 ## Bugfixes

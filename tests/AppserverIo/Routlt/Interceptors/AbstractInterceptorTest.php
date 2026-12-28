@@ -31,7 +31,7 @@ use AppserverIo\Routlt\ActionInterface;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class AbstractInterceptorTest extends \PHPUnit_Framework_TestCase
+class AbstractInterceptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class AbstractInterceptorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->interceptor = $this->getMockForAbstractClass('AppserverIo\Routlt\Interceptors\AbstractInterceptor');
     }
@@ -65,16 +65,16 @@ class AbstractInterceptorTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue(ActionInterface::SUCCESS));
 
         // create a mock servlet request + response instance
-        $mockServletRequest = $this->getMock('AppserverIo\Appserver\ServletEngine\Http\Request');
-        $mockServletResponse = $this->getMock('AppserverIo\Appserver\ServletEngine\Http\Response');
+        $mockServletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
+        $mockServletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a method invocation mock
-        $mockMethodInvocation = $this->getMock('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface');
+        $mockMethodInvocation = $this->getMockBuilder('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface')->disableOriginalConstructor()->getMock();
 
         // mock the methods
         $mockMethodInvocation->expects($this->once())
             ->method('getContext')
-            ->will($this->returnValue($this->getMock('AppserverIo\Routlt\ActionInterface')));
+            ->will($this->returnValue($this->getMockBuilder('AppserverIo\Routlt\ActionInterface')->getMock()));
         $mockMethodInvocation->expects($this->once())
             ->method('getParameters')
             ->will(
@@ -99,7 +99,7 @@ class AbstractInterceptorTest extends \PHPUnit_Framework_TestCase
     {
 
         // create a method invocation mock
-        $mockMethodInvocation = $this->getMock('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface');
+        $mockMethodInvocation = $this->getMockBuilder('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface')->disableOriginalConstructor()->getMock();
 
         // create a mock action
         $mockAction = $this->getMockBuilder('AppserverIo\Routlt\BaseAction')
@@ -143,8 +143,8 @@ class AbstractInterceptorTest extends \PHPUnit_Framework_TestCase
     {
 
         // create a mock servlet request + response instance
-        $mockServletRequest = $this->getMock('AppserverIo\Appserver\ServletEngine\Http\Request');
-        $mockServletResponse = $this->getMock('AppserverIo\Appserver\ServletEngine\Http\Response');
+        $mockServletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
+        $mockServletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a method invocation mock
         $parameters = array(
@@ -178,7 +178,7 @@ class AbstractInterceptorTest extends \PHPUnit_Framework_TestCase
      */
     public function testSetGetAction()
     {
-        $this->interceptor->setAction($action = $this->getMock('AppserverIo\Routlt\ActionInterface'));
+        $this->interceptor->setAction($action = $this->getMockBuilder('AppserverIo\Routlt\ActionInterface')->getMock());
         $this->assertSame($action, $this->interceptor->getAction());
     }
 

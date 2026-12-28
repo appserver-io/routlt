@@ -31,7 +31,7 @@ use AppserverIo\Routlt\Util\ContextKeys;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class DispatchActionTest extends \PHPUnit_Framework_TestCase
+class DispatchActionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class DispatchActionTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->action = $this->getMockForAbstractClass('AppserverIo\Routlt\DispatchAction');
     }
@@ -60,19 +60,19 @@ class DispatchActionTest extends \PHPUnit_Framework_TestCase
     {
 
         // create a new mock action implementation
-        $action = $this->getMock('AppserverIo\Routlt\Mock\MockDispatchAction', array('getServletContext'));
+        $action = $this->getMockBuilder('AppserverIo\Routlt\Mock\MockDispatchAction')->onlyMethods(array('getServletContext'))->getMock();
 
         // set the method name
         $action->setAttribute(ContextKeys::METHOD_NAME, 'indexAction');
 
         // create a mock servlet request
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
         $servletRequest->expects($this->once())
             ->method('getPathInfo')
             ->will($this->returnValue($result = '/index/index'));
 
         // create a mock servlet response
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
         $servletResponse->expects($this->once())
             ->method('appendBodyStream')
             ->with($result);
@@ -91,7 +91,7 @@ class DispatchActionTest extends \PHPUnit_Framework_TestCase
     {
 
         // create and set the mock servlet request
-        $this->action->setServletRequest($servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface'));
+        $this->action->setServletRequest($servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock());
 
         // query whether the instances are identically
         $this->assertSame($servletRequest, $this->action->getServletRequest());
@@ -107,7 +107,7 @@ class DispatchActionTest extends \PHPUnit_Framework_TestCase
     {
 
         // create and set the mock servlet response
-        $this->action->setServletResponse($servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface'));
+        $this->action->setServletResponse($servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock());
 
         // query whether the instances are identically
         $this->assertSame($servletResponse, $this->action->getServletResponse());

@@ -71,7 +71,7 @@ class XhrParamsInterceptor extends AbstractInterceptor
                         // set the value by using the setter
                         $action->$methodName($value);
 
-                    } catch (\Exception $e) {
+                    } catch (\Throwable $e) {
                         $action->addFieldError($key, $e->getMessage());
                     }
                 }

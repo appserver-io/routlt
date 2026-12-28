@@ -284,7 +284,7 @@ class PathDescriptor extends AbstractNameAwareDescriptor implements PathDescript
         // check if the classes are equal
         if ($this->getClassName() !== $pathDescriptor->getClassName()) {
             throw new DescriptorException(
-                sprintf('You try to merge a path configuration for % with %s', $pathDescriptor->getClassName(), $this->getClassName())
+                sprintf('You try to merge a path configuration for %s with %s', $pathDescriptor->getClassName(), $this->getClassName())
             );
         }
 

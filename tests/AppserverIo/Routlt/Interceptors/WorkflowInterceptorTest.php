@@ -36,7 +36,7 @@ use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements ActionInterface, ValidationAware, Validateable
+class WorkflowInterceptorTest extends \PHPUnit\Framework\TestCase implements ActionInterface, ValidationAware, Validateable
 {
 
     /**
@@ -58,7 +58,7 @@ class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements Act
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->interceptor = new WorkflowInterceptor();
     }
@@ -72,7 +72,7 @@ class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements Act
     {
 
         // create a method invocation mock
-        $mockMethodInvocation = $this->getMock('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface');
+        $mockMethodInvocation = $this->getMockBuilder('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface')->disableOriginalConstructor()->getMock();
 
         // mock the methods
         $mockMethodInvocation->expects($this->once())
@@ -99,13 +99,13 @@ class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements Act
 
 
         // create a mock servlet request instance
-        $mockServletRequest = $this->getMock('AppserverIo\Routlt\Mock\MockHttpServletRequestInterface');
+        $mockServletRequest = $this->getMockBuilder('AppserverIo\Routlt\Mock\MockHttpServletRequestInterface')->getMock();
 
         // create a mock servlet response instance
-        $mockServletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $mockServletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a method invocation mock
-        $mockMethodInvocation = $this->getMock('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface');
+        $mockMethodInvocation = $this->getMockBuilder('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface')->disableOriginalConstructor()->getMock();
 
         // mock the methods
         $mockMethodInvocation->expects($this->once())
@@ -142,7 +142,7 @@ class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements Act
 
         // create a mock for the abstract interceptor
         $mockAbstractInterceptor = $this->getMockBuilder('AppserverIo\Routlt\Interceptors\WorkflowInterceptor')
-            ->setMethods(array('getAction'))
+            ->onlyMethods(array('getAction'))
             ->getMock();
 
         // mock the methods
@@ -151,13 +151,13 @@ class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements Act
             ->willThrowException(new \Exception());
 
         // create a mock servlet request instance
-        $mockServletRequest = $this->getMock('AppserverIo\Routlt\Mock\MockHttpServletRequestInterface');
+        $mockServletRequest = $this->getMockBuilder('AppserverIo\Routlt\Mock\MockHttpServletRequestInterface')->getMock();
 
         // create a mock servlet response instance
-        $mockServletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $mockServletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a method invocation mock
-        $mockMethodInvocation = $this->getMock('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface');
+        $mockMethodInvocation = $this->getMockBuilder('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface')->disableOriginalConstructor()->getMock();
 
         // mock the methods
         $mockMethodInvocation->expects($this->once())
@@ -189,7 +189,7 @@ class WorkflowInterceptorTest extends \PHPUnit_Framework_TestCase implements Act
     public function getServletRequest()
     {
         return $this->getMockBuilder($requestInterface = 'AppserverIo\Routlt\Mock\MockHttpServletRequestInterface')
-                    ->setMethods($requestInterface)
+                    ->onlyMethods($requestInterface)
                     ->getMock();
     }
 
