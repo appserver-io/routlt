@@ -34,7 +34,7 @@ use AppserverIo\Routlt\Description\ResultDescriptor;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class ControllerServletTest extends \PHPUnit_Framework_TestCase
+class ControllerServletTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,19 +46,19 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
     {
 
         // initialize the array with the methods to mock
-        $methods = array('getProvider', 'getSessionManager', 'getRoutes', 'getActionMappingsForServletRequest');
+        $methods = array('getProvider', 'getRoutes', 'getActionMappingsForServletRequest');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', $methods);
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods($methods)->addMethods(array('getSessionManager'))->getMock();
 
         // create a mock servlet request instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
         $servletRequest->expects($this->once())
             ->method('getPathInfo')
             ->will($this->returnValue('/test'));
 
         // create a mock servlet response instance
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a mock result
         $result = $this->getMockBuilder('AppserverIo\Routlt\Results\JsonResult')
@@ -92,7 +92,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create two mock action mappings
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
         $actionMapping->expects($this->once())->method('match')->willReturn(true);
         $actionMapping->expects($this->once())->method('getControllerName')->willReturn('/test');
         $actionMapping->expects($this->once())->method('getMethodName')->willReturn(null);
@@ -104,7 +104,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock provider
         $provider = $this->getMockBuilder($providerInterface = 'AppserverIo\Psr\Di\ProviderInterface')
-            ->setMethods(get_class_methods($providerInterface))
+            ->onlyMethods(get_class_methods($providerInterface))
             ->getMock();
 
         // mock some methods
@@ -136,14 +136,14 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
     {
 
         // initialize the array with the methods to mock
-        $methods = array('getProvider', 'getSessionManager', 'getRoutes', 'getActionMappingsForServletRequest');
+        $methods = array('getProvider', 'getRoutes', 'getActionMappingsForServletRequest');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', $methods);
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods($methods)->addMethods(array('getSessionManager'))->getMock();
 
         // create a mock servlet request + response instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a mock action instance
         $action = $this->getMockBuilder('AppserverIo\Routlt\BaseAction')
@@ -155,7 +155,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create two mock action mappings
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
         $actionMapping->expects($this->once())->method('match')->willReturn(true);
         $actionMapping->expects($this->once())->method('getControllerName')->willReturn('/index');
         $actionMapping->expects($this->once())->method('getMethodName')->willReturn('/indexAction');
@@ -167,7 +167,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock provider
         $provider = $this->getMockBuilder($providerInterface = 'AppserverIo\Psr\Di\ProviderInterface')
-            ->setMethods(get_class_methods($providerInterface))
+            ->onlyMethods(get_class_methods($providerInterface))
             ->getMock();
 
         // mock some methods
@@ -200,7 +200,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create an action descriptor
         $actionDescriptor = $this->getMockBuilder('AppserverIo\Routlt\Description\ActionDescriptorInterface')
-            ->setMethods(get_class_methods('AppserverIo\Routlt\Description\ActionDescriptorInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Routlt\Description\ActionDescriptorInterface'))
             ->getMock();
 
         // mock the methods
@@ -213,26 +213,26 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create an result descriptor
         $mockResultConfigurationDescriptor = $this->getMockBuilder('AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface')
-            ->setMethods(get_class_methods('AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface'))
             ->getMock();
 
         // mock the action
         $actionInterface = 'AppserverIo\Routlt\ActionInterface';
-        $action = $this->getMock($actionInterface, get_class_methods($actionInterface));
+        $action = $this->getMockBuilder($actionInterface)->onlyMethods(get_class_methods($actionInterface))->getMock();
 
         // mock the result
         $resultInterface = 'AppserverIo\Routlt\Results\ResultInterface';
-        $result = $this->getMock($resultInterface, get_class_methods($resultInterface));
+        $result = $this->getMockBuilder($resultInterface)->onlyMethods(get_class_methods($resultInterface))->getMock();
 
         // create a mock instance of the servlet manager instance
         $servletManagerInterface = 'AppserverIo\Routlt\Mock\MockServletContextInterface';
-        $servletManager = $this->getMock($servletManagerInterface, get_class_methods($servletManagerInterface));
+        $servletManager = $this->getMockBuilder($servletManagerInterface)->onlyMethods(get_class_methods($servletManagerInterface))->getMock();
         $servletManager->expects($this->once())
             ->method('registerReferences');
 
         // initialize a path descriptor mock instance
         $pathDescriptorInterface = 'AppserverIo\Routlt\Description\PathDescriptorInterface';
-        $pathDescriptor = $this->getMock($pathDescriptorInterface, get_class_methods($pathDescriptorInterface));
+        $pathDescriptor = $this->getMockBuilder($pathDescriptorInterface)->onlyMethods(get_class_methods($pathDescriptorInterface))->getMock();
         $pathDescriptor->expects($this->once())
             ->method('getName')
             ->will($this->returnValue('DummyAction'));
@@ -248,13 +248,13 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock instance of the object manager interface
         $objectManagerInterface = 'AppserverIo\Psr\Di\ObjectManagerInterface';
-        $objectManager = $this->getMock($objectManagerInterface, get_class_methods($objectManagerInterface));
+        $objectManager = $this->getMockBuilder($objectManagerInterface)->onlyMethods(get_class_methods($objectManagerInterface))->getMock();
         $objectManager->expects($this->once())
             ->method('getObjectDescriptors')
             ->will($this->returnValue($objectDescriptors));
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getObjectManager', 'getServletContext', 'initActionInstance', 'initResultInstance'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getObjectManager', 'getServletContext', 'initActionInstance', 'initResultInstance'))->getMock();
 
         // mock object + servlet manager
         $controller->expects($this->once())
@@ -271,7 +271,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue($servletManager));
 
         // initialize the servlet configuration
-        $servletConfig = $this->getMock('AppserverIo\Psr\Servlet\ServletConfigInterface');
+        $servletConfig = $this->getMockBuilder('AppserverIo\Psr\Servlet\ServletConfigInterface')->getMock();
         $servletConfig->expects($this->exactly(1))
             ->method('getWebappPath')
             ->will($this->returnValue(__DIR__));
@@ -293,17 +293,17 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // mock the action
         $servletContextAwareInterface = 'AppserverIo\Routlt\Util\ServletContextAware';
-        $action = $this->getMock($servletContextAwareInterface, get_class_methods($servletContextAwareInterface));
+        $action = $this->getMockBuilder($servletContextAwareInterface)->onlyMethods(get_class_methods($servletContextAwareInterface))->getMock();
 
         // create a mock instance of the servlet manager instance
         $servletManagerInterface = 'AppserverIo\Routlt\Mock\MockServletContextInterface';
-        $servletManager = $this->getMock($servletManagerInterface, get_class_methods($servletManagerInterface));
+        $servletManager = $this->getMockBuilder($servletManagerInterface)->onlyMethods(get_class_methods($servletManagerInterface))->getMock();
         $servletManager->expects($this->once())
             ->method('registerReferences');
 
         // initialize a path descriptor mock instance
         $pathDescriptorInterface = 'AppserverIo\Routlt\Description\PathDescriptorInterface';
-        $pathDescriptor = $this->getMock($pathDescriptorInterface, get_class_methods($pathDescriptorInterface));
+        $pathDescriptor = $this->getMockBuilder($pathDescriptorInterface)->onlyMethods(get_class_methods($pathDescriptorInterface))->getMock();
         $pathDescriptor->expects($this->once())
             ->method('getName')
             ->will($this->returnValue('DummyAction'));
@@ -319,13 +319,13 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock instance of the object manager interface
         $objectManagerInterface = 'AppserverIo\Psr\Di\ObjectManagerInterface';
-        $objectManager = $this->getMock($objectManagerInterface, get_class_methods($objectManagerInterface));
+        $objectManager = $this->getMockBuilder($objectManagerInterface)->onlyMethods(get_class_methods($objectManagerInterface))->getMock();
         $objectManager->expects($this->once())
             ->method('getObjectDescriptors')
             ->will($this->returnValue($objectDescriptors));
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getObjectManager', 'getServletContext', 'initActionInstance', 'initResultInstance'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getObjectManager', 'getServletContext', 'initActionInstance', 'initResultInstance'))->getMock();
 
         // mock object + servlet manager
         $controller->expects($this->once())
@@ -339,7 +339,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue($servletManager));
 
         // initialize the servlet configuration
-        $servletConfig = $this->getMock('AppserverIo\Psr\Servlet\ServletConfigInterface');
+        $servletConfig = $this->getMockBuilder('AppserverIo\Psr\Servlet\ServletConfigInterface')->getMock();
         $servletConfig->expects($this->exactly(1))
             ->method('getWebappPath')
             ->will($this->returnValue(__DIR__));
@@ -361,8 +361,8 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock action mapping
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping1 = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
-        $actionMapping2 = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping1 = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
+        $actionMapping2 = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
 
         // prepare some mock mappings
         $actionMappings = array(
@@ -375,7 +375,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
         );
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getActionMappings'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getActionMappings'))->getMock();
 
         // mock object + servlet manager
         $controller->expects($this->exactly(4))
@@ -394,20 +394,20 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
     /**
      * This tests the service() method with a request without any registered routes.
      *
-     * @expectedException \AppserverIo\Psr\Servlet\ServletException
      * @return void
      */
     public function testServiceWithModuleExceptionExpected()
     {
+        $this->expectException(\AppserverIo\Psr\Servlet\ServletException::class);
         // initialize the array with the methods to mock
-        $methods = array('getProvider', 'getSessionManager', 'getRoutes');
+        $methods = array('getProvider', 'getRoutes');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', $methods);
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods($methods)->addMethods(array('getSessionManager'))->getMock();
 
         // create a mock servlet request + response instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create an array with available routes
         $routes = array();
@@ -430,10 +430,10 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
     {
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getRoutes', 'initRoutes', 'initConfiguration'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getRoutes', 'initRoutes', 'initConfiguration'))->getMock();
 
         // initialize the servlet configuration
-        $servletConfig = $this->getMock('AppserverIo\Psr\Servlet\ServletConfigInterface');
+        $servletConfig = $this->getMockBuilder('AppserverIo\Psr\Servlet\ServletConfigInterface')->getMock();
 
         // assert that the array with the routes will be loaded
         $controller->expects($this->once())
@@ -455,32 +455,33 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock instance of the object manager interface
         $objectManagerInterface = 'AppserverIo\Psr\Di\ObjectManagerInterface';
-        $objectManager = $this->getMock($objectManagerInterface, get_class_methods($objectManagerInterface));
+        $objectManager = $this->getMockBuilder($objectManagerInterface)->onlyMethods(get_class_methods($objectManagerInterface))->getMock();
         $objectManager->expects($this->once())
             ->method('getObjectDescriptors')
             ->will($this->returnValue(array()));
 
         // create a mock instance of the servlet manager instance
         $servletManagerInterface = 'AppserverIo\Routlt\Mock\MockServletContextInterface';
-        $servletManager = $this->getMock($servletManagerInterface, get_class_methods($servletManagerInterface));
+        $servletManager = $this->getMockBuilder($servletManagerInterface)->onlyMethods(get_class_methods($servletManagerInterface))->getMock();
         $servletManager->expects($this->once())
             ->method('addInitParameter')
             ->with('property.key', 'property-value');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getInitParameter', 'getWebappPath', 'getObjectManager', 'getServletContext'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getInitParameter', 'getObjectManager', 'getServletContext'))->addMethods(array('getWebappPath'))->getMock();
 
         // mock the configuration file name
+        $initParameters = array(
+            array(ControllerServlet::INIT_PARAMETER_ROUTLT_CONFIGURATION_FILE, '/WEB-INF/routlt.properties'),
+            array(ControllerServlet::INIT_PARAMETER_ACTION_NAMESPACE, '/AppserverIo/Routlt/Actions')
+        );
         $controller->expects($this->exactly(2))
             ->method('getInitParameter')
-            ->withConsecutive(
-                array(ControllerServlet::INIT_PARAMETER_ROUTLT_CONFIGURATION_FILE),
-                array(ControllerServlet::INIT_PARAMETER_ACTION_NAMESPACE)
-            )
-            ->willReturnOnConsecutiveCalls(
-                $this->returnValue('/WEB-INF/routlt.properties'),
-                $this->returnValue('/AppserverIo/Routlt/Actions')
-            );
+            ->willReturnCallback(function ($argument) use (&$initParameters) {
+                list ($expected, $result) = array_shift($initParameters);
+                $this->assertEquals($expected, $argument);
+                return $result;
+            });
         $controller->expects($this->once())
             ->method('getObjectManager')
             ->will($this->returnValue($objectManager));
@@ -489,7 +490,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue($servletManager));
 
         // initialize the servlet configuration
-        $servletConfig = $this->getMock('AppserverIo\Psr\Servlet\ServletConfigInterface');
+        $servletConfig = $this->getMockBuilder('AppserverIo\Psr\Servlet\ServletConfigInterface')->getMock();
         $servletConfig->expects($this->once())
             ->method('getWebappPath')
             ->will($this->returnValue(__DIR__));
@@ -507,13 +508,13 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
     {
 
         // initialize the array with the methods to mock
-        $methods = array('getProvider', 'getSessionManager', 'getRoutes', 'getActionMappingsForServletRequest');
+        $methods = array('getProvider', 'getRoutes', 'getActionMappingsForServletRequest');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', $methods);
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods($methods)->addMethods(array('getSessionManager'))->getMock();
 
         // create a mock servlet request + response instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
         $servletRequest->expects($this->once())
             ->method('getPathInfo')
             ->will($this->returnValue('/test'));
@@ -522,7 +523,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue(true));
 
         // create a mock servlet response instance
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a mock action instance
         $action = $this->getMockBuilder('AppserverIo\Routlt\BaseAction')
@@ -534,7 +535,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock action mapping
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
         $actionMapping->expects($this->once())->method('match')->willReturn(true);
         $actionMapping->expects($this->once())->method('getControllerName')->willReturn('/test');
         $actionMapping->expects($this->once())->method('getMethodName')->willReturn('/index');
@@ -546,7 +547,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock provider
         $provider = $this->getMockBuilder($providerInterface = 'AppserverIo\Psr\Di\ProviderInterface')
-            ->setMethods(get_class_methods($providerInterface))
+            ->onlyMethods(get_class_methods($providerInterface))
             ->getMock();
 
         // mock some methods
@@ -573,20 +574,19 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
      * This tests that a not dispatched request stop request processing.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\Servlet\ServletException
-     * @expectedExceptionCode 405
      */
     public function testIsNotDispatchedWith405()
     {
-
+        $this->expectException(\AppserverIo\Psr\Servlet\ServletException::class);
+        $this->expectExceptionCode(405);
         // initialize the array with the methods to mock
-        $methods = array('getProvider', 'getSessionManager', 'getRoutes', 'getActionMappings');
+        $methods = array('getProvider', 'getRoutes', 'getActionMappings');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', $methods);
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods($methods)->addMethods(array('getSessionManager'))->getMock();
 
         // create a mock servlet request + response instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
         $servletRequest->expects($this->once())
             ->method('getPathInfo')
             ->will($this->returnValue('/tests/2'));
@@ -595,7 +595,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue(HttpProtocol::METHOD_GET));
 
         // create a mock servlet response instance
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a mock action instance
         $action = $this->getMockBuilder('AppserverIo\Routlt\BaseAction')
@@ -604,8 +604,8 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create two mock action mappings
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping1 = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
-        $actionMapping2 = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping1 = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
+        $actionMapping2 = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
 
         // create an array with available routes
         $routes = array('/tests' => $action);
@@ -622,7 +622,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock provider
         $provider = $this->getMockBuilder($providerInterface = 'AppserverIo\Psr\Di\ProviderInterface')
-            ->setMethods(get_class_methods($providerInterface))
+            ->onlyMethods(get_class_methods($providerInterface))
             ->getMock();
 
         // assert that the array with the routes will be loaded
@@ -644,20 +644,19 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
      * This tests that a not dispatched request stop request processing.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\Servlet\ServletException
-     * @expectedExceptionCode 404
      */
     public function testIsNotDispatchedWith404()
     {
-
+        $this->expectException(\AppserverIo\Psr\Servlet\ServletException::class);
+        $this->expectExceptionCode(404);
         // initialize the array with the methods to mock
-        $methods = array('getProvider', 'getSessionManager', 'getRoutes', 'getActionMappings');
+        $methods = array('getProvider', 'getRoutes', 'getActionMappings');
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', $methods);
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods($methods)->addMethods(array('getSessionManager'))->getMock();
 
         // create a mock servlet request + response instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
         $servletRequest->expects($this->once())
             ->method('getPathInfo')
             ->will($this->returnValue('/test'));
@@ -666,7 +665,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue(HttpProtocol::METHOD_GET));
 
         // create a mock servlet response instance
-        $servletResponse = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface');
+        $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a mock action instance
         $action = $this->getMockBuilder('AppserverIo\Routlt\BaseAction')
@@ -675,8 +674,8 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create two mock action mappings
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping1 = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
-        $actionMapping2 = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping1 = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
+        $actionMapping2 = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
 
         // create an array with available routes
         $routes = array('/tests' => $action);
@@ -692,7 +691,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock provider
         $provider = $this->getMockBuilder($providerInterface = 'AppserverIo\Psr\Di\ProviderInterface')
-            ->setMethods(get_class_methods($providerInterface))
+            ->onlyMethods(get_class_methods($providerInterface))
             ->getMock();
 
         // assert that the array with the routes will be loaded
@@ -723,11 +722,11 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // mock a DI provider
         $providerInterface = 'AppserverIo\Psr\Di\ProviderInterface';
-        $provider = $this->getMock($providerInterface, get_class_methods($providerInterface));
+        $provider = $this->getMockBuilder($providerInterface)->onlyMethods(get_class_methods($providerInterface))->getMock();
 
         // create a mock context instance
         $applicationInterface = 'AppserverIo\Routlt\Mock\MockApplicationInterface';
-        $application = $this->getMock($applicationInterface, get_class_methods($applicationInterface));
+        $application = $this->getMockBuilder($applicationInterface)->onlyMethods(get_class_methods($applicationInterface))->getMock();
 
         // mock the methods
         $application->expects($this->once())
@@ -736,7 +735,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->willReturn($provider);
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getNamingDirectory'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getNamingDirectory'))->getMock();
         $controller->expects($this->once())
             ->method('getNamingDirectory')
             ->willReturn($application);
@@ -755,7 +754,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock context instance
         $context = $this->getMockBuilder('AppserverIo\Psr\Naming\NamingDirectoryInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Naming\NamingDirectoryInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Naming\NamingDirectoryInterface'))
             ->getMock();
 
         // mock the methods
@@ -765,7 +764,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->will($this->returnValue($result = new \stdClass()));
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getNamingDirectory'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getNamingDirectory'))->getMock();
 
         // mock the methods
         $controller->expects($this->once())
@@ -786,12 +785,12 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // mock the application
         $application = $this->getMockBuilder('AppserverIo\Psr\Application\ApplicationInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Application\ApplicationInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Application\ApplicationInterface'))
             ->getMock();
 
          // mock a servlet manager
         $servletManager = $this->getMockBuilder('AppserverIo\Routlt\Mock\MockServletContextInterface')
-            ->setMethods(get_class_methods('AppserverIo\Routlt\Mock\MockServletContextInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Routlt\Mock\MockServletContextInterface'))
             ->getMock();
 
         // mock the methods
@@ -800,7 +799,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
             ->willReturn($application);
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getServletContext'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getServletContext'))->getMock();
 
         // mock the methods
         $controller->expects($this->once())
@@ -821,7 +820,7 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // mock a path descriptor
         $pathDescriptor = $this->getMockBuilder('AppserverIo\Routlt\Description\PathDescriptorInterface')
-            ->setMethods(get_class_methods('AppserverIo\Routlt\Description\PathDescriptorInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Routlt\Description\PathDescriptorInterface'))
             ->getMock();
 
         // initialize the controller
@@ -846,19 +845,19 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
 
         // create a mock action mapping
         $actionMappingInterface = 'AppserverIo\Routlt\ActionMappingInterface';
-        $actionMapping = $this->getMock($actionMappingInterface, get_class_methods($actionMappingInterface));
+        $actionMapping = $this->getMockBuilder($actionMappingInterface)->onlyMethods(get_class_methods($actionMappingInterface))->getMock();
 
         // intialize the action mappings
         $actionMappings = array('/test' => $actionMapping);
 
         // create a mock servlet request instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
         $servletRequest->expects($this->once())
             ->method('getMethod')
             ->will($this->returnValue(HttpProtocol::METHOD_GET));
 
         // initialize the controller with mocked methods
-        $controller = $this->getMock('AppserverIo\Routlt\ControllerServlet', array('getActionMappings'));
+        $controller = $this->getMockBuilder('AppserverIo\Routlt\ControllerServlet')->onlyMethods(array('getActionMappings'))->getMock();
         $controller->expects($this->once())
             ->method('getActionMappings')
             ->will($this->returnValue(array(HttpProtocol::METHOD_GET => $actionMappings)));
@@ -872,17 +871,16 @@ class ControllerServletTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      *
-     * @expectedException \AppserverIo\Psr\Servlet\ServletException
      */
     public function testServiceWithServletException()
     {
-
+        $this->expectException(\AppserverIo\Psr\Servlet\ServletException::class);
         // create a mock servlet reques instance
-        $servletRequest = $this->getMock('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface');
+        $servletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')->getMock();
 
         // create a mock servlet response instance
         $servletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface'))
             ->getMock();
 
         // mock the methods

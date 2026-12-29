@@ -35,7 +35,7 @@ use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class XhrParamsInterceptorTest extends \PHPUnit_Framework_TestCase implements ActionInterface, ValidationAware
+class XhrParamsInterceptorTest extends \PHPUnit\Framework\TestCase implements ActionInterface, ValidationAware
 {
 
     /**
@@ -57,7 +57,7 @@ class XhrParamsInterceptorTest extends \PHPUnit_Framework_TestCase implements Ac
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->interceptor = new XhrParamsInterceptor();
     }
@@ -71,8 +71,7 @@ class XhrParamsInterceptorTest extends \PHPUnit_Framework_TestCase implements Ac
     {
 
         // create a mock servlet request instance
-        $mockServletRequest = $this->getMockBuilder('AppserverIo\Appserver\ServletEngine\Http\Request')
-            ->setMethods(array('getBodyContent'))
+        $mockServletRequest = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletRequestInterface')
             ->getMock();
 
         // mock the methods
@@ -91,10 +90,10 @@ class XhrParamsInterceptorTest extends \PHPUnit_Framework_TestCase implements Ac
             );
 
         // create a mock servlet response instance
-        $mockServletResponse = $this->getMock('AppserverIo\Appserver\ServletEngine\Http\Response');
+        $mockServletResponse = $this->getMockBuilder('AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')->getMock();
 
         // create a method invocation mock
-        $mockMethodInvocation = $this->getMock('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface');
+        $mockMethodInvocation = $this->getMockBuilder('AppserverIo\Psr\MetaobjectProtocol\Aop\MethodInvocationInterface')->disableOriginalConstructor()->getMock();
 
         // mock the methods
         $mockMethodInvocation->expects($this->once())

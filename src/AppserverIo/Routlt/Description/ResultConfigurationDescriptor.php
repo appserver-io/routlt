@@ -218,7 +218,7 @@ class ResultConfigurationDescriptor extends AbstractNameAwareDescriptor implemen
         // check if the classes are equal
         if ($this->getName() !== $resultConfigurationDescriptor->getName()) {
             throw new DescriptorException(
-                sprintf('You try to merge a path result configuration for % with %s', $resultConfigurationDescriptor->getName(), $this->getName())
+                sprintf('You try to merge a path result configuration for %s with %s', $resultConfigurationDescriptor->getName(), $this->getName())
             );
         }
 

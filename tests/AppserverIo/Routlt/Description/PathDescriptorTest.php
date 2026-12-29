@@ -47,7 +47,7 @@ use AppserverIo\Psr\EnterpriseBeans\Annotations as EPB;
  *     }
  * )
  */
-class PathDescriptorTest extends \PHPUnit_Framework_TestCase implements ActionInterface
+class PathDescriptorTest extends \PHPUnit\Framework\TestCase implements ActionInterface
 {
 
     /**
@@ -76,7 +76,7 @@ class PathDescriptorTest extends \PHPUnit_Framework_TestCase implements ActionIn
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
 
         // initialize the descriptor
@@ -221,7 +221,7 @@ class PathDescriptorTest extends \PHPUnit_Framework_TestCase implements ActionIn
 
         // initialize the descriptor to merge
         $descriptorToMerge = $this->getMockBuilder('AppserverIo\Routlt\Description\PathDescriptor')
-            ->setMethods(
+            ->onlyMethods(
                 array(
                     'getName',
                     'getActions',
@@ -296,11 +296,10 @@ class PathDescriptorTest extends \PHPUnit_Framework_TestCase implements ActionIn
      * name doesn't match when try to merge to descriptor instances.
      *
      * @return void
-     * @expectedException AppserverIo\Routlt\Description\DescriptorException
      */
     public function testMergeWithNotMatchingDescriptor()
     {
-
+        $this->expectException(\AppserverIo\Routlt\Description\DescriptorException::class);
         // create a reflection class
         $reflectionClass = new ReflectionClass(__CLASS__, array(), array());
 
@@ -309,7 +308,7 @@ class PathDescriptorTest extends \PHPUnit_Framework_TestCase implements ActionIn
 
         // initialize the descriptor to merge
         $descriptorToMerge = $this->getMockBuilder('AppserverIo\Routlt\Description\PathDescriptor')
-            ->setMethods(array('getClassName'))
+            ->onlyMethods(array('getClassName'))
             ->getMock();
 
         // mock the getClassName() method

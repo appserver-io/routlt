@@ -31,7 +31,7 @@ use AppserverIo\Routlt\ActionInterface;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
+class ServletDispatcherResultTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -53,7 +53,7 @@ class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->result = new ServletDispatcherResult();
     }
@@ -68,7 +68,7 @@ class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
 
         // create a mock result descriptor
         $mockResultConfigurationDescriptor = $this->getMockBuilder($interface = 'AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // mock the methods
@@ -101,7 +101,7 @@ class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
 
         // create a mock result descriptor
         $mockResultConfigurationDescriptor = $this->getMockBuilder($interface = 'AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // mock the methods
@@ -120,7 +120,7 @@ class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
 
         // create a mock servlet request instance
         $mockServletRequest = $this->getMockBuilder($requestInterface = 'AppserverIo\Routlt\Mock\MockHttpServletRequestInterface')
-                                   ->setMethods(get_class_methods($requestInterface))
+                                   ->onlyMethods(get_class_methods($requestInterface))
                                    ->getMock();
 
         // mock the necessary request methods
@@ -138,12 +138,12 @@ class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
 
         // create a mock servlet response instance
         $mockServletResponse = $this->getMockBuilder($responseInterface = 'AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')
-                                    ->setMethods(get_class_methods($responseInterface))
+                                    ->onlyMethods(get_class_methods($responseInterface))
                                     ->getMock();
 
         // create a mock servlet instance
         $mockServlet = $this->getMockBuilder($servletInterface = 'AppserverIo\Psr\Servlet\ServletInterface')
-                            ->setMethods(get_class_methods($servletInterface))
+                            ->onlyMethods(get_class_methods($servletInterface))
                             ->getMock();
 
         // mock the necessary servlet method
@@ -153,7 +153,7 @@ class ServletDispatcherResultTest extends \PHPUnit_Framework_TestCase
 
         // create a mock instance of the servlet context instance
         $mockServletContext = $this->getMockBuilder($servletContextInterface = 'AppserverIo\Routlt\Mock\MockServletContextInterface')
-                                   ->setMethods(get_class_methods($servletContextInterface))
+                                   ->onlyMethods(get_class_methods($servletContextInterface))
                                    ->getMock();
 
         // mock the necessary servlet context method

@@ -172,7 +172,7 @@ abstract class AbstractInterceptor implements InterceptorInterface
             // execute the custom interceptor functionality
             return $this->execute($methodInvocation);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // add the catched exception
             $this->getAction()->addFieldError('unknown', $e->getMessage());
 

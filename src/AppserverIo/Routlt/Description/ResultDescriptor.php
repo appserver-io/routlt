@@ -196,7 +196,7 @@ class ResultDescriptor extends AbstractNameAwareDescriptor implements ResultDesc
         // check if the classes are equal
         if ($this->getName() !== $resultDescriptor->getName()) {
             throw new DescriptorException(
-                sprintf('You try to merge a result configuration for % with %s', $resultDescriptor->getName(), $this->getName())
+                sprintf('You try to merge a result configuration for %s with %s', $resultDescriptor->getName(), $this->getName())
             );
         }
 

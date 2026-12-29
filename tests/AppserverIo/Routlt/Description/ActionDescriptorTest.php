@@ -33,7 +33,7 @@ use AppserverIo\Lang\Reflection\ReflectionClass;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class ActionDescriptorTest extends \PHPUnit_Framework_TestCase
+class ActionDescriptorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -48,7 +48,7 @@ class ActionDescriptorTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->descriptor = new ActionDescriptor();
     }
@@ -134,11 +134,10 @@ class ActionDescriptorTest extends \PHPUnit_Framework_TestCase
      * method name throws an Exception.
      *
      * @return void
-     * @expectedException AppserverIo\Routlt\Description\DescriptorException
      */
     public function testMergeWithNotMatchingDescriptor()
     {
-
+        $this->expectException(\AppserverIo\Routlt\Description\DescriptorException::class);
         // create a reflection class and load the reflection method
         $reflectionClass = new ReflectionClass(__CLASS__);
         $reflectionMethod = $reflectionClass->getMethod('nonameAction');

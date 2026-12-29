@@ -29,7 +29,7 @@ namespace AppserverIo\Routlt\Annotations;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class PathTest extends \PHPUnit_Framework_TestCase
+class PathTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class PathTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->annotation = new Path(array('name' => '/index'));
     }

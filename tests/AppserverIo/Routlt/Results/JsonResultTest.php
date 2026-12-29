@@ -35,7 +35,7 @@ use AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface;
  * @link      http://github.com/appserver-io/routlt
  * @link      http://www.appserver.io
  */
-class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterface, ValidationAware
+class JsonResultTest extends \PHPUnit\Framework\TestCase implements ActionInterface, ValidationAware
 {
 
     /**
@@ -57,7 +57,7 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->result = new JsonResult();
     }
@@ -72,7 +72,7 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
 
         // create a mock result descriptor
         $mockResultConfigurationDescriptor = $this->getMockBuilder($interface = 'AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // mock the methods
@@ -105,7 +105,7 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
 
         // create a mock result descriptor
         $mockResultConfigurationDescriptor = $this->getMockBuilder($interface = 'AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // mock the methods
@@ -124,7 +124,7 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
 
         // create a mock servlet request instance
         $mockServletRequest = $this->getMockBuilder($requestInterface = 'AppserverIo\Routlt\Mock\MockHttpServletRequestInterface')
-                                   ->setMethods(get_class_methods($requestInterface))
+                                   ->onlyMethods(get_class_methods($requestInterface))
                                    ->getMock();
 
         // mock the necessary request methods
@@ -143,7 +143,7 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
 
         // create a mock servlet response instance
         $mockServletResponse = $this->getMockBuilder($responseInterface = 'AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')
-                                    ->setMethods(get_class_methods($responseInterface))
+                                    ->onlyMethods(get_class_methods($responseInterface))
                                     ->getMock();
 
         // mock the necessary response methods
@@ -171,7 +171,7 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
 
         // create a mock result descriptor
         $mockResultConfigurationDescriptor = $this->getMockBuilder($interface = 'AppserverIo\Routlt\Description\ResultConfigurationDescriptorInterface')
-            ->setMethods(get_class_methods($interface))
+            ->onlyMethods(get_class_methods($interface))
             ->getMock();
 
         // mock the methods
@@ -190,12 +190,12 @@ class JsonResultTest extends \PHPUnit_Framework_TestCase implements ActionInterf
 
         // create a mock servlet request instance
         $mockServletRequest = $this->getMockBuilder($requestInterface = 'AppserverIo\Routlt\Mock\MockHttpServletRequestInterface')
-                                   ->setMethods(get_class_methods($requestInterface))
+                                   ->onlyMethods(get_class_methods($requestInterface))
                                    ->getMock();
 
         // create a mock servlet response instance
         $mockServletResponse = $this->getMockBuilder($responseInterface = 'AppserverIo\Psr\Servlet\Http\HttpServletResponseInterface')
-                                    ->setMethods(get_class_methods($responseInterface))
+                                    ->onlyMethods(get_class_methods($responseInterface))
                                     ->getMock();
 
         // we need some errors
